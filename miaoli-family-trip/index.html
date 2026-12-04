@@ -84,7 +84,7 @@ nav{position:sticky;top:0;z-index:10;background:#fffcf6ed;backdrop-filter:blur(1
 <script>
 let GUIDE_IMAGE='';
 async function loadGuideImage(){try{const pieces=await Promise.all(["photo-guide-part-1.json", "photo-guide-part-2.json", "photo-guide-part-3.json", "photo-guide-part-4.json", "photo-guide-part-5.json"].map(async file=>{const r=await fetch(file);if(!r.ok)throw new Error('photo chunk unavailable');return r.json()}));GUIDE_IMAGE='data:image/jpeg;base64,'+pieces.join('');document.querySelectorAll('[data-guide-full]').forEach(el=>el.src=GUIDE_IMAGE);document.querySelectorAll('[data-guide-crop]').forEach(el=>{el.style.backgroundImage=`url(\"${GUIDE_IMAGE}\")`})}catch(e){document.querySelectorAll('[data-guide-full]').forEach(el=>{el.alt='拍照攻略圖片暫時無法載入，請重新整理頁面'});}}
-loadGuideImage();document.querySelectorAll('[data-guide-full]').forEach(el=>el.src=GUIDE_IMAGE);document.querySelectorAll('[data-guide-crop]').forEach(el=>{el.style.backgroundImage=`url(\"${GUIDE_IMAGE}\")`});
+loadGuideImage();
 const DETAILS={
 depart:{title:'板橋出發｜07:00',body:`<p>早上 07:00 從板橋出發，第一站直接前往苗栗高鐵站接兒子。依本次最新更正，不再先繞到勝興車站取票。</p><p>接人後以龍騰站作為下一個目的地，留意 C2 最後取票時間 10:50。</p><a class="action" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=新北市板橋區中山路二段&destination=苗栗縣後龍鎮高鐵三路268號">導航至苗栗高鐵站 ↗</a>`},
 hsr:{title:'苗栗高鐵站接人｜09:54',body:`<p><b>地址：</b>苗栗縣後龍鎮高鐵三路 268 號。</p><p>接到兒子後直接開往舊山線鐵道自行車龍騰站。建議先確認兒子列車是否準點、接人位置及行李是否已備妥。</p><a class="action" target="_blank" href="https://www.google.com/maps/dir/?api=1&origin=苗栗高鐵站&destination=舊山線鐵道自行車龍騰站">高鐵站到龍騰站導航 ↗</a>`},
